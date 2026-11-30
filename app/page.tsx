@@ -62,7 +62,7 @@ export default function Home() {
       spine.style.top = `${first}px`;
       spine.style.height = `${span}px`;
       const p = reduce ? 1 : Math.max(0, Math.min(1, (reachedY - (first ?? 0)) / span));
-      fill.style.transform = `scaleY(${p})`;
+      fill.style.setProperty("--p", p.toFixed(4));
     };
     const onScroll = () => {
       if (!ticking) {
@@ -225,7 +225,7 @@ export default function Home() {
             className="absolute w-0.5 bg-border"
             style={{ left: "calc(max(0px, (100% - 1200px) / 2) + var(--gutter) + 7px)" }}
           >
-            <i ref={fillRef} className="absolute inset-0 origin-top scale-y-0 bg-brand transition-transform duration-500 ease-story" />
+            <i ref={fillRef} className="absolute inset-0 origin-top bg-brand transition-transform duration-500 ease-story [transform:scaleY(var(--p,0))]" />
           </div>
 
           <Chapter id="stack" title="Tech stack" intro="Grouped by layer. Bold tools are the ones I use most." className="pb-[clamp(40px,6vw,72px)]">

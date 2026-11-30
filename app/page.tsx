@@ -180,7 +180,7 @@ export default function Home() {
                 I build SaaS products end to end: the interface, the API, the database and the deployment.
               </motion.p>
               <motion.p {...heroIn(4)} className="mb-7 max-w-[56ch] text-[17px] text-muted-foreground">
-                For almost four years I&apos;ve shipped React and Next.js front ends, FastAPI, Django and Node.js services, PostgreSQL schemas and Docker
+                For almost 4 years I&apos;ve shipped React and Next.js front ends, FastAPI, Django and Node.js services, PostgreSQL schemas and Docker
                 deployments on AWS, Azure and GCP. Recent work includes multi-tenant platforms, WhatsApp integrations, real-time video and voice, and AI
                 features built into the product.
               </motion.p>

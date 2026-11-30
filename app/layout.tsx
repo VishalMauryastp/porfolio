@@ -25,7 +25,7 @@ const mono = localFont({
 const siteUrl = `${SITE_URL}/`;
 const siteTitle = "Vishal Maurya, Full-Stack Developer";
 const siteDescription =
-  "Vishal Maurya is a full-stack developer with almost four years of experience building SaaS products end to end with React, Next.js, FastAPI, Node.js and PostgreSQL.";
+  "Vishal Maurya is a full-stack developer with almost 4 years of experience building SaaS products end to end with React, Next.js, FastAPI, Node.js and PostgreSQL.";
 const ogDescription =
   "I build SaaS products end to end: the interface, the API, the database and the deployment. Recent work includes multi-tenant platforms, WhatsApp integrations, real-time video and voice, and AI features.";
 

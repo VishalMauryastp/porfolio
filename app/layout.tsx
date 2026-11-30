@@ -1,5 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type React from "react";
 import "./globals.css";
@@ -22,10 +22,11 @@ const mono = localFont({
 });
 
 const siteUrl = "https://porfolio-sand-gamma.vercel.app/";
-const siteTitle =
-  "Vishal Maurya - Full Stack Developer | Next.js, React, FastAPI & AI";
+const siteTitle = "Vishal Maurya, Full-Stack Developer";
 const siteDescription =
-  "Portfolio of Vishal Maurya - Full Stack Developer with 3+ years of experience building scalable SaaS and AI-driven web applications using Next.js, React.js, Node.js, Python FastAPI, PostgreSQL and MongoDB.";
+  "Vishal Maurya is a full-stack developer with almost four years of experience building SaaS products end to end with React, Next.js, FastAPI, Node.js and PostgreSQL.";
+const ogDescription =
+  "I build SaaS products end to end: the interface, the API, the database and the deployment. Recent work includes multi-tenant platforms, WhatsApp integrations, real-time video and voice, and AI features.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,60 +35,62 @@ export const metadata: Metadata = {
     template: "%s | Vishal Maurya",
   },
   description: siteDescription,
-  applicationName: "Vishal Maurya Portfolio",
+  applicationName: "Vishal Maurya",
   authors: [{ name: "Vishal Maurya", url: siteUrl }],
   creator: "Vishal Maurya",
   publisher: "Vishal Maurya",
   keywords: [
     "Vishal Maurya",
-    "Full Stack Developer",
-    "Fullstack Developer",
+    "Full-Stack Developer",
     "Software Engineer",
     "Next.js Developer",
-    "React.js Developer",
-    "Node.js Developer",
+    "React Developer",
     "FastAPI Developer",
-    "Python Developer",
-    "MERN Stack Developer",
-    "TypeScript Developer",
-    "Tailwind CSS",
+    "Node.js Developer",
+    "Django Developer",
+    "TypeScript",
     "PostgreSQL",
-    "MongoDB",
-    "MySQL",
-    "AWS",
-    "Generative AI",
-    "AI Engineer",
-    "LangChain",
-    "OpenAI",
-    "LiveKit",
+    "Redis",
+    "Docker",
     "SaaS Developer",
+    "Multi-tenant SaaS",
+    "WhatsApp Cloud API",
+    "AI Engineer",
+    "LangGraph",
+    "OpenAI",
+    "Claude API",
+    "LiveKit",
+    "Voice AI agent",
+    "CAworks.ai",
     "Portfolio",
-    "Hire Vishal Maurya",
   ],
   category: "Technology",
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Vishal",
+    lastName: "Maurya",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Vishal Maurya Portfolio",
+    siteName: "Vishal Maurya",
     title: siteTitle,
-    description: siteDescription,
+    description: ogDescription,
     images: [
       {
         url: "/avtaar.png",
-        width: 512,
-        height: 512,
-        alt: "Vishal Maurya - Full Stack Developer",
+        width: 500,
+        height: 500,
+        alt: "Illustrated portrait of Vishal Maurya",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    // The only image is a square portrait, which the small card shows uncropped.
+    card: "summary",
     title: siteTitle,
-    description: siteDescription,
+    description: ogDescription,
     images: ["/avtaar.png"],
     creator: "@VishalMauryastp",
   },
@@ -109,6 +112,28 @@ export const metadata: Metadata = {
   },
 };
 
+// Browser UI colour follows the page background in each theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f3f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1112" },
+  ],
+};
+
+// Structured data so search engines can show a person result.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vishal Maurya",
+  url: siteUrl,
+  image: new URL("/avtaar.png", siteUrl).toString(),
+  jobTitle: "Full-Stack Developer",
+  worksFor: { "@type": "Organization", name: "Aiqwip Technologies" },
+  email: "mailto:vishalmauryaab@gmail.com",
+  sameAs: ["https://www.linkedin.com/in/in-vishalmaurya/", "https://github.com/VishalMauryastp"],
+  knowsAbout: ["React", "Next.js", "TypeScript", "FastAPI", "Node.js", "Django", "PostgreSQL", "Redis", "Docker", "AI integrations"],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -117,6 +142,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${sans.variable} ${mono.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

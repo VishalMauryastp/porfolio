@@ -1,18 +1,24 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import type React from "react";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted from npm (@fontsource) via next/font/local: no network request at build or run time.
+// (next/font/google crashed on Vercel's Turbopack build for Schibsted Grotesk.)
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2",
+  weight: "400 900",
   variable: "--font-schibsted",
+  display: "swap",
 });
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+  ],
   variable: "--font-plex-mono",
+  display: "swap",
 });
 
 const siteUrl = "https://porfolio-sand-gamma.vercel.app/";

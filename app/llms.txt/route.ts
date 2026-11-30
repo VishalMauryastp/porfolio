@@ -8,7 +8,7 @@ export function GET() {
   const lines = [
     "# Vishal Maurya",
     "",
-    "> Full-stack developer with almost four years of experience building SaaS products end to end: the interface, the API, the database and the deployment. Currently a Software Engineer at Aiqwip Technologies (since May 2025), working since January 2023.",
+    "> Full-stack developer with almost 4 years of experience building SaaS products end to end: the interface, the API, the database and the deployment. Currently a Software Engineer at Aiqwip Technologies (since May 2025), working since January 2023.",
     "",
     "Recent work includes multi-tenant platforms, WhatsApp integrations, real-time video and voice, and AI features built into the product. Open to full-stack, real-time and AI product work. Email is the fastest way to get in touch.",
     "",

@@ -1,4 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_URL } from "@/lib/data";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type React from "react";
@@ -21,7 +22,7 @@ const mono = localFont({
   display: "swap",
 });
 
-const siteUrl = "https://porfolio-sand-gamma.vercel.app/";
+const siteUrl = `${SITE_URL}/`;
 const siteTitle = "Vishal Maurya, Full-Stack Developer";
 const siteDescription =
   "Vishal Maurya is a full-stack developer with almost four years of experience building SaaS products end to end with React, Next.js, FastAPI, Node.js and PostgreSQL.";

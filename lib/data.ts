@@ -1,3 +1,5 @@
+/** Public site URL, no trailing slash. Change this one value if the domain changes. */
+export const SITE_URL = "https://porfolio-sand-gamma.vercel.app";
 export const EMAIL = "vishalmauryaab@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/in-vishalmaurya/";
 export const GITHUB = "https://github.com/VishalMauryastp";

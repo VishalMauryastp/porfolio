@@ -1,10 +1,8 @@
-import { EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, STACK } from "@/lib/data";
+import { EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, SITE_URL, STACK } from "@/lib/data";
 
 // llms.txt (https://llmstxt.org): a plain Markdown summary of the site for LLMs.
 // Built from lib/data.ts at build time so it always matches the page.
 export const dynamic = "force-static";
-
-const SITE = "https://porfolio-sand-gamma.vercel.app";
 
 export function GET() {
   const lines = [
@@ -19,7 +17,7 @@ export function GET() {
     `- [Email](mailto:${EMAIL}): ${EMAIL}`,
     `- [LinkedIn](${LINKEDIN})`,
     `- [GitHub](${GITHUB})`,
-    `- [Portfolio](${SITE}/)`,
+    `- [Portfolio](${SITE_URL}/)`,
     "",
     "## Tech stack",
     "",
